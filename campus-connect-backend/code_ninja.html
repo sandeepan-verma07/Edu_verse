@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUVERSE - Student Portal</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+            --color-bg-4: rgba(239, 68, 68, 0.08);
+            --color-bg-5: rgba(147, 51, 234, 0.08);
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-success: var(--color-teal-500);
+            --color-error: var(--color-red-500);
+            --color-warning: var(--color-orange-500);
+            --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+                --color-error: var(--color-red-400);
+                --color-success: var(--color-teal-300);
+                --color-warning: var(--color-orange-400);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .header {
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-card-border);
+            padding: var(--space-16) var(--space-24);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-24);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: var(--space-8);
+            margin-bottom: var(--space-24);
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: var(--space-12) var(--space-20);
+            border: none;
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .nav-tab:hover {
+            background-color: var(--color-secondary-hover);
+        }
+
+        .nav-tab.active {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--space-20);
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-16);
+            padding-bottom: var(--space-12);
+            border-bottom: 1px solid var(--color-card-border);
+        }
+
+        .card-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .btn {
+            padding: var(--space-8) var(--space-16);
+            border: none;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-secondary-hover);
+        }
+
+        .btn-sm {
+            padding: var(--space-4) var(--space-12);
+            font-size: var(--font-size-sm);
+        }
+
+        .notice-item, .event-item, .complaint-item, .feedback-item {
+            padding: var(--space-16);
+            background-color: var(--color-background);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-12);
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .notice-header, .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-8);
+        }
+
+        .notice-title, .event-title {
+            font-weight: 600;
+            font-size: var(--font-size-base);
+            color: var(--color-text);
+        }
+
+        .notice-date, .event-date {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .notice-content, .event-content {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-8);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--space-16);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+        }
+
+        .badge-urgent {
+            background-color: rgba(192, 21, 47, 0.15);
+            color: var(--color-error);
+        }
+
+        .badge-important {
+            background-color: rgba(168, 75, 47, 0.15);
+            color: var(--color-warning);
+        }
+
+        .badge-info {
+            background-color: var(--color-bg-1);
+            color: var(--color-primary);
+        }
+
+        .badge-pending {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: var(--color-warning);
+        }
+
+        .badge-resolved {
+            background-color: rgba(33, 128, 141, 0.15);
+            color: var(--color-success);
+        }
+
+        .badge-in-progress {
+            background-color: var(--color-bg-1);
+            color: var(--color-primary);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-16);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-8);
+            font-weight: 500;
+            font-size: var(--font-size-sm);
+            color: var(--color-text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--space-12);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            font-family: var(--font-family-base);
+        }
+
+        .form-control:focus {
+            outline: 2px solid var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            padding: var(--space-24);
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            max-width: 600px;
+            width: 100%;
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-20);
+        }
+
+        .modal-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: var(--font-size-2xl);
+            cursor: pointer;
+            color: var(--color-text-secondary);
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: var(--color-text);
+        }
+
+        .timetable-grid {
+            overflow-x: auto;
+        }
+
+        .timetable-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: var(--font-size-sm);
+        }
+
+        .timetable-table th,
+        .timetable-table td {
+            border: 1px solid var(--color-border);
+            padding: var(--space-12);
+            text-align: center;
+        }
+
+        .timetable-table th {
+            background-color: var(--color-secondary);
+            font-weight: 600;
+        }
+
+        .timetable-table td {
+            background-color: var(--color-background);
+        }
+
+        .subject-slot {
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .attendance-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--space-16);
+            margin-bottom: var(--space-20);
+        }
+
+        .stat-card {
+            background-color: var(--color-background);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: var(--font-size-3xl);
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .stat-label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-top: var(--space-4);
+        }
+
+        .club-card {
+            padding: var(--space-16);
+            background-color: var(--color-background);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-12);
+        }
+
+        .club-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-8);
+        }
+
+        .club-name {
+            font-weight: 600;
+            font-size: var(--font-size-lg);
+        }
+
+        .club-members {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .project-list {
+            margin-top: var(--space-12);
+        }
+
+        .project-item {
+            padding: var(--space-12);
+            background-color: var(--color-surface);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-8);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-32);
+            color: var(--color-text-secondary);
+        }
+
+        .search-box {
+            margin-bottom: var(--space-20);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: var(--space-12);
+            margin-bottom: var(--space-20);
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-16);
+            }
+
+            .nav-tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: var(--space-12);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">🎓 EDUVERSE</div>
+            <div class="user-info">
+                <span>Student ID: CS2024001</span>
+                <span>|</span>
+                <span>John Doe</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
+            <button class="nav-tab" data-tab="events">Events & Notices</button>
+            <button class="nav-tab" data-tab="complaints">Complaints</button>
+            <button class="nav-tab" data-tab="attendance">Attendance</button>
+            <button class="nav-tab" data-tab="clubs">Clubs & Projects</button>
+            <button class="nav-tab" data-tab="feedback">Feedback</button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div class="tab-content active" id="dashboard">
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📢 Recent Notices</h2>
+                    </div>
+                    <div id="dashboard-notices"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📅 Upcoming Events</h2>
+                    </div>
+                    <div id="dashboard-events"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📊 Attendance Overview</h2>
+                    </div>
+                    <div class="attendance-stats">
+                        <div class="stat-card">
+                            <div class="stat-value">87%</div>
+                            <div class="stat-label">Overall</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">42/48</div>
+                            <div class="stat-label">Classes Attended</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">🎯 Quick Actions</h2>
+                    </div>
+                    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-12);">
+                        <button class="btn btn-primary" onclick="switchTab('complaints')">File Complaint</button>
+                        <button class="btn btn-primary" onclick="switchTab('feedback')">Give Feedback</button>
+                        <button class="btn btn-secondary" onclick="switchTab('events')">View All Events</button>
+                        <button class="btn btn-secondary" onclick="switchTab('clubs')">Join Clubs</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events & Notices Tab -->
+        <div class="tab-content" id="events">
+            <div class="search-box">
+                <input type="text" class="form-control" id="search-events" placeholder="Search events and notices...">
+            </div>
+
+            <div class="filter-group">
+                <button class="btn btn-sm btn-secondary" onclick="filterEvents('all')">All</button>
+                <button class="btn btn-sm btn-secondary" onclick="filterEvents('events')">Events</button>
+                <button class="btn btn-sm btn-secondary" onclick="filterEvents('notices')">Notices</button>
+                <button class="btn btn-sm btn-primary" onclick="openModal('add-event-modal')">+ Add New</button>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📢 Notice Board</h2>
+                    </div>
+                    <div id="notices-list"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📅 Events Calendar</h2>
+                    </div>
+                    <div id="events-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complaints Tab -->
+        <div class="tab-content" id="complaints">
+            <div class="card" style="margin-bottom: var(--space-20);">
+                <div class="card-header">
+                    <h2 class="card-title">📝 Submit New Complaint/Request</h2>
+                </div>
+                <form id="complaint-form">
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" id="complaint-category" required>
+                            <option value="">Select Category</option>
+                            <option value="Hostel">Hostel</option>
+                            <option value="Academics">Academics</option>
+                            <option value="Infrastructure">Infrastructure</option>
+                            <option value="Library">Library</option>
+                            <option value="Cafeteria">Cafeteria</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Priority</label>
+                        <select class="form-control" id="complaint-priority" required>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-control" id="complaint-subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="complaint-description" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Complaint</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📋 My Complaints & Requests</h2>
+                </div>
+                <div class="filter-group">
+                    <button class="btn btn-sm btn-secondary" onclick="filterComplaints('all')">All</button>
+                    <button class="btn btn-sm btn-secondary" onclick="filterComplaints('Pending')">Pending</button>
+                    <button class="btn btn-sm btn-secondary" onclick="filterComplaints('In Progress')">In Progress</button>
+                    <button class="btn btn-sm btn-secondary" onclick="filterComplaints('Resolved')">Resolved</button>
+                </div>
+                <div id="complaints-list"></div>
+            </div>
+        </div>
+
+        <!-- Attendance Tab -->
+        <div class="tab-content" id="attendance">
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📊 Attendance Statistics</h2>
+                    </div>
+                    <div id="attendance-subjects"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📅 Class Timetable</h2>
+                    </div>
+                    <div class="timetable-grid">
+                        <table class="timetable-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Monday</th>
+                                    <th>Tuesday</th>
+                                    <th>Wednesday</th>
+                                    <th>Thursday</th>
+                                    <th>Friday</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>9:00-10:00</td>
+                                    <td><div class="subject-slot">Data Structures</div></td>
+                                    <td><div class="subject-slot">OS</div></td>
+                                    <td><div class="subject-slot">Data Structures</div></td>
+                                    <td><div class="subject-slot">DBMS</div></td>
+                                    <td><div class="subject-slot">Networks</div></td>
+                                </tr>
+                                <tr>
+                                    <td>10:00-11:00</td>
+                                    <td><div class="subject-slot">DBMS</div></td>
+                                    <td><div class="subject-slot">Networks</div></td>
+                                    <td><div class="subject-slot">OS</div></td>
+                                    <td><div class="subject-slot">Data Structures</div></td>
+                                    <td><div class="subject-slot">ML Lab</div></td>
+                                </tr>
+                                <tr>
+                                    <td>11:00-12:00</td>
+                                    <td><div class="subject-slot">Networks</div></td>
+                                    <td><div class="subject-slot">ML</div></td>
+                                    <td><div class="subject-slot">DBMS</div></td>
+                                    <td><div class="subject-slot">ML</div></td>
+                                    <td><div class="subject-slot">ML Lab</div></td>
+                                </tr>
+                                <tr>
+                                    <td>12:00-1:00</td>
+                                    <td colspan="5" style="background-color: var(--color-secondary);">Lunch Break</td>
+                                </tr>
+                                <tr>
+                                    <td>1:00-2:00</td>
+                                    <td><div class="subject-slot">OS Lab</div></td>
+                                    <td><div class="subject-slot">DBMS Lab</div></td>
+                                    <td><div class="subject-slot">ML</div></td>
+                                    <td><div class="subject-slot">Networks</div></td>
+                                    <td><div class="subject-slot">OS</div></td>
+                                </tr>
+                                <tr>
+                                    <td>2:00-3:00</td>
+                                    <td><div class="subject-slot">OS Lab</div></td>
+                                    <td><div class="subject-slot">DBMS Lab</div></td>
+                                    <td><div class="subject-slot">Seminar</div></td>
+                                    <td><div class="subject-slot">OS</div></td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clubs & Projects Tab -->
+        <div class="tab-content" id="clubs">
+            <div class="card" style="margin-bottom: var(--space-20);">
+                <div class="card-header">
+                    <h2 class="card-title">👥 My Clubs</h2>
+                    <button class="btn btn-sm btn-primary" onclick="openModal('join-club-modal')">+ Join Club</button>
+                </div>
+                <div id="my-clubs"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🎯 Active Projects</h2>
+                    <button class="btn btn-sm btn-primary" onclick="openModal('add-project-modal')">+ New Project</button>
+                </div>
+                <div id="projects-list"></div>
+            </div>
+        </div>
+
+        <!-- Feedback Tab -->
+        <div class="tab-content" id="feedback">
+            <div class="card" style="margin-bottom: var(--space-20);">
+                <div class="card-header">
+                    <h2 class="card-title">💭 Submit Feedback/Suggestion</h2>
+                </div>
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <label class="form-label">Feedback Type</label>
+                        <select class="form-control" id="feedback-type" required>
+                            <option value="">Select Type</option>
+                            <option value="Course">Course/Teaching</option>
+                            <option value="Facilities">Facilities</option>
+                            <option value="Events">Events & Activities</option>
+                            <option value="Administration">Administration</option>
+                            <option value="Suggestion">General Suggestion</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-control" id="feedback-subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Your Feedback</label>
+                        <textarea class="form-control" id="feedback-content" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">
+                            <input type="checkbox" id="feedback-anonymous"> Submit Anonymously
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📝 Recent Feedback</h2>
+                </div>
+                <div id="feedback-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div class="modal" id="add-event-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Event/Notice</h3>
+                <button class="close-btn" onclick="closeModal('add-event-modal')">&times;</button>
+            </div>
+            <form id="add-event-form">
+                <div class="form-group">
+                    <label class="form-label">Type</label>
+                    <select class="form-control" id="event-type" required>
+                        <option value="event">Event</option>
+                        <option value="notice">Notice</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" id="event-title" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-control" id="event-date" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Priority</label>
+                    <select class="form-control" id="event-priority">
+                        <option value="info">Info</option>
+                        <option value="important">Important</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" id="event-description" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Join Club Modal -->
+    <div class="modal" id="join-club-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Join a Club</h3>
+                <button class="close-btn" onclick="closeModal('join-club-modal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Available Clubs</label>
+                <div id="available-clubs-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div class="modal" id="add-project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Project</h3>
+                <button class="close-btn" onclick="closeModal('add-project-modal')">&times;</button>
+            </div>
+            <form id="add-project-form">
+                <div class="form-group">
+                    <label class="form-label">Project Name</label>
+                    <input type="text" class="form-control" id="project-name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Club</label>
+                    <select class="form-control" id="project-club" required>
+                        <option value="">Select Club</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" id="project-description" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Project</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let notices = [
+            { id: 1, title: "Mid-Semester Exam Schedule Released", date: "2025-10-24", priority: "urgent", content: "Mid-semester examinations will commence from November 5th. Check the detailed schedule on the portal.", type: "notice" },
+            { id: 2, title: "Library Timings Extended", date: "2025-10-23", priority: "info", content: "Library will remain open until 11 PM during exam period.", type: "notice" },
+            { id: 3, title: "Fee Payment Deadline", date: "2025-10-22", priority: "important", content: "Last date for semester fee payment is October 31st. Late fee applicable after deadline.", type: "notice" }
+        ];
+
+        let events = [
+            { id: 1, title: "Technical Fest 2025", date: "2025-11-15", priority: "important", content: "Annual technical fest with coding competitions, workshops, and guest lectures.", type: "event" },
+            { id: 2, title: "Coding Workshop by Google", date: "2025-11-10", priority: "important", content: "Expert-led workshop on advanced data structures and algorithms.", type: "event" },
+            { id: 3, title: "Career Fair", date: "2025-11-20", priority: "urgent", content: "Top companies visiting for placements. Register on placement portal.", type: "event" }
+        ];
+
+        let complaints = [
+            { id: 1, category: "Hostel", subject: "Air Conditioning Not Working", description: "AC in Room 204 has been malfunctioning for 3 days", priority: "High", status: "In Progress", date: "2025-10-22" },
+            { id: 2, category: "Academics", subject: "Lab Equipment Shortage", description: "Insufficient computers in DS Lab during practical sessions", priority: "Medium", status: "Pending", date: "2025-10-20" },
+            { id: 3, category: "Infrastructure", subject: "Parking Space Issue", description: "Need more two-wheeler parking spaces near hostel", priority: "Low", status: "Resolved", date: "2025-10-18" }
+        ];
+
+        let feedbacks = [
+            { id: 1, type: "Course", subject: "ML Course Improvement", content: "More hands-on projects would be helpful in Machine Learning course", anonymous: false, date: "2025-10-23" },
+            { id: 2, type: "Facilities", subject: "Better WiFi Coverage", content: "WiFi signal is weak in library basement", anonymous: true, date: "2025-10-21" }
+        ];
+
+        let clubs = [
+            { id: 1, name: "Coding Club", members: 245, joined: true, projects: [
+                { name: "Campus App Development", status: "In Progress", members: 8 },
+                { name: "Competitive Programming", status: "Active", members: 15 }
+            ]},
+            { id: 2, name: "Robotics Club", members: 156, joined: true, projects: [
+                { name: "Line Follower Bot", status: "Completed", members: 6 }
+            ]},
+            { id: 3, name: "AI & ML Society", members: 312, joined: false, projects: [] },
+            { id: 4, name: "Photography Club", members: 189, joined: false, projects: [] }
+        ];
+
+        let attendanceData = [
+            { subject: "Data Structures", attended: 18, total: 20, percentage: 90 },
+            { subject: "Operating Systems", attended: 16, total: 18, percentage: 89 },
+            { subject: "DBMS", attended: 17, total: 20, percentage: 85 },
+            { subject: "Computer Networks", attended: 15, total: 18, percentage: 83 },
+            { subject: "Machine Learning", attended: 19, total: 22, percentage: 86 }
+        ];
+
+        // Tab Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.dataset.tab;
+                switchTab(targetTab);
+            });
+        });
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            
+            if (tabName === 'events') {
+                renderNotices();
+                renderEvents();
+            } else if (tabName === 'complaints') {
+                renderComplaints();
+            } else if (tabName === 'feedback') {
+                renderFeedbacks();
+            } else if (tabName === 'clubs') {
+                renderClubs();
+                renderProjects();
+            } else if (tabName === 'attendance') {
+                renderAttendance();
+            } else if (tabName === 'dashboard') {
+                renderDashboard();
+            }
+        }
+
+        // Render Dashboard
+        function renderDashboard() {
+            const dashboardNotices = document.getElementById('dashboard-notices');
+            dashboardNotices.innerHTML = notices.slice(0, 3).map(notice => `
+                <div class="notice-item">
+                    <div class="notice-header">
+                        <div class="notice-title">${notice.title}</div>
+                        <span class="badge badge-${notice.priority}">${notice.priority}</span>
+                    </div>
+                    <div class="notice-date">${formatDate(notice.date)}</div>
+                </div>
+            `).join('');
+
+            const dashboardEvents = document.getElementById('dashboard-events');
+            dashboardEvents.innerHTML = events.slice(0, 3).map(event => `
+                <div class="event-item">
+                    <div class="event-header">
+                        <div class="event-title">${event.title}</div>
+                    </div>
+                    <div class="event-date">📅 ${formatDate(event.date)}</div>
+                </div>
+            `).join('');
+        }
+
+        // Render Notices
+        function renderNotices() {
+            const noticesList = document.getElementById('notices-list');
+            if (notices.length === 0) {
+                noticesList.innerHTML = '<div class="empty-state">No notices available</div>';
+                return;
+            }
+            noticesList.innerHTML = notices.map(notice => `
+                <div class="notice-item">
+                    <div class="notice-header">
+                        <div class="notice-title">${notice.title}</div>
+                        <span class="badge badge-${notice.priority}">${notice.priority}</span>
+                    </div>
+                    <div class="notice-date">${formatDate(notice.date)}</div>
+                    <div class="notice-content">${notice.content}</div>
+                </div>
+            `).join('');
+        }
+
+        // Render Events
+        function renderEvents() {
+            const eventsList = document.getElementById('events-list');
+            if (events.length === 0) {
+                eventsList.innerHTML = '<div class="empty-state">No upcoming events</div>';
+                return;
+            }
+            eventsList.innerHTML = events.map(event => `
+                <div class="event-item">
+                    <div class="event-header">
+                        <div class="event-title">${event.title}</div>
+                        <span class="badge badge-${event.priority}">${event.priority}</span>
+                    </div>
+                    <div class="event-date">📅 ${formatDate(event.date)}</div>
+                    <div class="event-content">${event.content}</div>
+                </div>
+            `).join('');
+        }
+
+        // Render Complaints
+        function renderComplaints(filter = 'all') {
+            const complaintsList = document.getElementById('complaints-list');
+            let filtered = filter === 'all' ? complaints : complaints.filter(c => c.status === filter);
+            
+            if (filtered.length === 0) {
+                complaintsList.innerHTML = '<div class="empty-state">No complaints found</div>';
+                return;
+            }
+            
+            complaintsList.innerHTML = filtered.map(complaint => `
+                <div class="complaint-item">
+                    <div class="notice-header">
+                        <div>
+                            <div class="notice-title">${complaint.subject}</div>
+                            <div class="notice-date">${complaint.category} • ${formatDate(complaint.date)}</div>
+                        </div>
+                        <span class="badge badge-${complaint.status === 'Pending' ? 'pending' : complaint.status === 'Resolved' ? 'resolved' : 'in-progress'}">${complaint.status}</span>
+                    </div>
+                    <div class="notice-content">${complaint.description}</div>
+                    <div class="notice-date">Priority: ${complaint.priority}</div>
+                </div>
+            `).join('');
+        }
+
+        // Render Feedbacks
+        function renderFeedbacks() {
+            const feedbackList = document.getElementById('feedback-list');
+            if (feedbacks.length === 0) {
+                feedbackList.innerHTML = '<div class="empty-state">No feedback submitted yet</div>';
+                return;
+            }
+            feedbackList.innerHTML = feedbacks.map(feedback => `
+                <div class="feedback-item">
+                    <div class="notice-header">
+                        <div>
+                            <div class="notice-title">${feedback.subject}</div>
+                            <div class="notice-date">${feedback.type} • ${formatDate(feedback.date)} ${feedback.anonymous ? '• Anonymous' : ''}</div>
+                        </div>
+                    </div>
+                    <div class="notice-content">${feedback.content}</div>
+                </div>
+            `).join('');
+        }
+
+        // Render Clubs
+        function renderClubs() {
+            const myClubs = document.getElementById('my-clubs');
+            const joinedClubs = clubs.filter(c => c.joined);
+            
+            if (joinedClubs.length === 0) {
+                myClubs.innerHTML = '<div class="empty-state">You haven\'t joined any clubs yet</div>';
+                return;
+            }
+            
+            myClubs.innerHTML = joinedClubs.map(club => `
+                <div class="club-card">
+                    <div class="club-header">
+                        <div>
+                            <div class="club-name">${club.name}</div>
+                            <div class="club-members">👥 ${club.members} members</div>
+                        </div>
+                        <button class="btn btn-sm btn-secondary" onclick="leaveClub(${club.id})">Leave Club</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Available clubs for modal
+            const availableClubs = document.getElementById('available-clubs-list');
+            const unjoinedClubs = clubs.filter(c => !c.joined);
+            availableClubs.innerHTML = unjoinedClubs.map(club => `
+                <div class="club-card">
+                    <div class="club-header">
+                        <div>
+                            <div class="club-name">${club.name}</div>
+                            <div class="club-members">👥 ${club.members} members</div>
+                        </div>
+                        <button class="btn btn-sm btn-primary" onclick="joinClub(${club.id})">Join</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Projects
+        function renderProjects() {
+            const projectsList = document.getElementById('projects-list');
+            const allProjects = clubs.filter(c => c.joined).flatMap(club => 
+                club.projects.map(p => ({ ...p, club: club.name, clubId: club.id }))
+            );
+            
+            if (allProjects.length === 0) {
+                projectsList.innerHTML = '<div class="empty-state">No active projects</div>';
+                return;
+            }
+            
+            projectsList.innerHTML = allProjects.map((project, index) => `
+                <div class="project-item">
+                    <div class="club-header">
+                        <div>
+                            <div class="club-name">${project.name}</div>
+                            <div class="club-members">${project.club} • ${project.members} members</div>
+                        </div>
+                        <div style="display: flex; gap: var(--space-8); align-items: center;">
+                            <span class="badge badge-info">${project.status}</span>
+                            <button class="btn btn-sm btn-secondary" onclick="editProject(${index})">Edit</button>
+                            <button class="btn btn-sm btn-secondary" onclick="removeProject(${index})">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update project club dropdown
+            const projectClub = document.getElementById('project-club');
+            projectClub.innerHTML = '<option value="">Select Club</option>' + 
+                clubs.filter(c => c.joined).map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+        }
+
+        // Render Attendance
+        function renderAttendance() {
+            const attendanceSubjects = document.getElementById('attendance-subjects');
+            attendanceSubjects.innerHTML = attendanceData.map(subject => `
+                <div class="stat-card" style="text-align: left;">
+                    <div style="font-weight: 600; margin-bottom: var(--space-8);">${subject.subject}</div>
+                    <div class="stat-value" style="font-size: var(--font-size-2xl);">${subject.percentage}%</div>
+                    <div class="stat-label">${subject.attended}/${subject.total} classes</div>
+                </div>
+            `).join('');
+        }
+
+        // Form Submissions
+        document.getElementById('complaint-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newComplaint = {
+                id: complaints.length + 1,
+                category: document.getElementById('complaint-category').value,
+                subject: document.getElementById('complaint-subject').value,
+                description: document.getElementById('complaint-description').value,
+                priority: document.getElementById('complaint-priority').value,
+                status: 'Pending',
+                date: new Date().toISOString().split('T')[0]
+            };
+            complaints.unshift(newComplaint);
+            renderComplaints();
+            e.target.reset();
+            alert('Complaint submitted successfully!');
+        });
+
+        document.getElementById('feedback-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newFeedback = {
+                id: feedbacks.length + 1,
+                type: document.getElementById('feedback-type').value,
+                subject: document.getElementById('feedback-subject').value,
+                content: document.getElementById('feedback-content').value,
+                anonymous: document.getElementById('feedback-anonymous').checked,
+                date: new Date().toISOString().split('T')[0]
+            };
+            feedbacks.unshift(newFeedback);
+            renderFeedbacks();
+            e.target.reset();
+            alert('Feedback submitted successfully!');
+        });
+
+        document.getElementById('add-event-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const type = document.getElementById('event-type').value;
+            const newItem = {
+                id: (type === 'event' ? events.length : notices.length) + 1,
+                title: document.getElementById('event-title').value,
+                date: document.getElementById('event-date').value,
+                priority: document.getElementById('event-priority').value,
+                content: document.getElementById('event-description').value,
+                type: type
+            };
+            
+            if (type === 'event') {
+                events.unshift(newItem);
+            } else {
+                notices.unshift(newItem);
+            }
+            
+            renderNotices();
+            renderEvents();
+            renderDashboard();
+            closeModal('add-event-modal');
+            e.target.reset();
+            alert(`${type === 'event' ? 'Event' : 'Notice'} added successfully!`);
+        });
+
+        document.getElementById('add-project-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const clubId = parseInt(document.getElementById('project-club').value);
+            const club = clubs.find(c => c.id === clubId);
+            
+            if (club) {
+                const newProject = {
+                    name: document.getElementById('project-name').value,
+                    status: 'In Progress',
+                    members: 1
+                };
+                club.projects.push(newProject);
+                renderProjects();
+                closeModal('add-project-modal');
+                e.target.reset();
+                alert('Project created successfully!');
+            }
+        });
+
+        // Filter Functions
+        function filterComplaints(status) {
+            renderComplaints(status);
+        }
+
+        function filterEvents(type) {
+            // Implementation for filtering events and notices
+        }
+
+        // Join Club Function
+        function joinClub(clubId) {
+            const club = clubs.find(c => c.id === clubId);
+            if (club) {
+                club.joined = true;
+                club.members++;
+                renderClubs();
+                closeModal('join-club-modal');
+                alert(`Successfully joined ${club.name}!`);
+            }
+        }
+
+        // Leave Club Function
+        function leaveClub(clubId) {
+            const club = clubs.find(c => c.id === clubId);
+            if (!club) return;
+            
+            if (confirm(`Are you sure you want to leave ${club.name}?`)) {
+                club.joined = false;
+                club.members = Math.max(0, club.members - 1);
+                renderClubs();
+                renderProjects();
+                alert(`You have successfully left ${club.name}`);
+            }
+        }
+
+        // Remove Project Function
+        function removeProject(projectIndex) {
+            const allProjects = clubs.filter(c => c.joined).flatMap(club => 
+                club.projects.map(p => ({ ...p, club: club.name, clubId: club.id }))
+            );
+            const project = allProjects[projectIndex];
+            if (!project) return;
+            
+            if (confirm(`Are you sure you want to remove the project "${project.name}"?`)) {
+                const club = clubs.find(c => c.id === project.clubId);
+                if (club) {
+                    const projIndex = club.projects.findIndex(p => p.name === project.name);
+                    if (projIndex !== -1) {
+                        club.projects.splice(projIndex, 1);
+                        renderProjects();
+                        alert(`Project "${project.name}" has been removed successfully!`);
+                    }
+                }
+            }
+        }
+
+        // Edit Project Function
+        function editProject(projectIndex) {
+            const allProjects = clubs.filter(c => c.joined).flatMap(club => 
+                club.projects.map(p => ({ ...p, club: club.name, clubId: club.id }))
+            );
+            const project = allProjects[projectIndex];
+            if (!project) return;
+            
+            const newMembers = prompt(`Edit Project: ${project.name}\n\nCurrent members: ${project.members}\n\nEnter new number of members:`, project.members);
+            
+            if (newMembers !== null && !isNaN(newMembers) && parseInt(newMembers) > 0) {
+                const club = clubs.find(c => c.id === project.clubId);
+                if (club) {
+                    const projIndex = club.projects.findIndex(p => p.name === project.name);
+                    if (projIndex !== -1) {
+                        club.projects[projIndex].members = parseInt(newMembers);
+                        renderProjects();
+                        alert(`Project "${project.name}" updated successfully! Members: ${newMembers}`);
+                    }
+                }
+            }
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Utility Functions
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        // Search Functionality
+        document.getElementById('search-events').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            // Implementation for search filtering
+        });
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize Dashboard
+        renderDashboard();
+    </script>
+</body>
+</html>
